@@ -30,6 +30,11 @@ def validate(line):
         raise ValueError(f"anchors missing: {missing}")
     if "your face" not in lowered:
         raise ValueError("the clock lost its witness")
+    # The clock must confess in first person: rang, saw,
+    # retired. Third person would make it a report, not a plea.
+    assert line.startswith("I rang"), "first person, clock voice"
+    assert "quietly" in lowered and "determined" in lowered
+    assert len(line.split()) >= 18, "the plea needs its build"
     return line
 
 
